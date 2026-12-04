@@ -11,13 +11,6 @@ from bussdcc.state import StateStoreProtocol
 from .. import message, __version__ as version
 
 
-def _message_type_segments(msg: Message) -> list[str]:
-    cls = type(msg)
-    module_parts = cls.__module__.split(".")
-    name_parts = cls.__qualname__.split(".")
-    return [*module_parts, *name_parts]
-
-
 class FrameworkRuntimeBase(KernelRuntime):
     def __init__(
         self,
@@ -56,7 +49,6 @@ class FrameworkRuntimeBase(KernelRuntime):
     def _dispatch(self, evt: Event[Message]) -> None:
         self._dispatch_to_sinks(evt)
         super()._dispatch(evt)
-        self._record_runtime_telemetry(evt)
 
     def _dispatch_to_sinks(self, evt: Event[Message]) -> None:
         for sink in self._sinks:
@@ -74,25 +66,3 @@ class FrameworkRuntimeBase(KernelRuntime):
                         traceback=traceback.format_exc(),
                     )
                 )
-
-    def _record_runtime_telemetry(self, evt: Event[Message]) -> None:
-        self.ctx.state.update(
-            "runtime_info.stats.message_count",
-            lambda v: (v or 0) + 1,
-        )
-
-        if evt.payload.severity >= Severity.ERROR:
-            self.ctx.state.update(
-                "runtime_info.stats.error_count",
-                lambda v: (v or 0) + 1,
-            )
-
-        self.ctx.state.update(
-            f"runtime_info.severity.{evt.payload.severity.name.lower()}",
-            lambda v: (v or 0) + 1,
-        )
-
-        path = "runtime_info.message_types." + ".".join(
-            _message_type_segments(evt.payload)
-        )
-        self.ctx.state.update(path, lambda v: (v or 0) + 1)
