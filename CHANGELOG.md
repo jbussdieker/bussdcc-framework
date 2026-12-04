@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.0](https://github.com/jbussdieker/bussdcc-framework/compare/v0.49.0...v0.50.0) (2026-12-04)
+
+
+### Features
+
+* **runtime:** remove telemetry recording logic ([d168cde](https://github.com/jbussdieker/bussdcc-framework/commit/d168cdee1a0ddd3eed25b0e83f11645ae49d52c2))
+
 ## [0.49.0](https://github.com/jbussdieker/bussdcc-framework/compare/v0.48.0...v0.49.0) (2026-12-04)
 
 
