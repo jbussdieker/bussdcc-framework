@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.0](https://github.com/jbussdieker/bussdcc-framework/compare/v0.48.0...v0.49.0) (2026-12-04)
+
+
+### Features
+
+* **dependencies:** update bussdcc to version 0.43.0 ([23f3c7c](https://github.com/jbussdieker/bussdcc-framework/commit/23f3c7cccd8ffa85f1de484894e98f3e9ad53164))
+
 ## [0.48.0](https://github.com/jbussdieker/bussdcc-framework/compare/v0.47.0...v0.48.0) (2026-11-26)
 
 
