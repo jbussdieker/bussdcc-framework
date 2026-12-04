@@ -18,7 +18,9 @@ publish-testpypi: .venv/bin/twine
 publish: .venv/bin/twine
 	.venv/bin/twine upload dist/*
 clean:
-	rm -rf dist build .venv
+	rm -rf build dist *.egg-info src/*.egg-info
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +
+	rm -rf .venv
 .venv/bin/mypy: .venv/bin/python
 	.venv/bin/pip install mypy
 .venv/bin/build: .venv/bin/python
